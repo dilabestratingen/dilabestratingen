@@ -1,310 +1,187 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="nl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dilabestratingen | Vakmanschap in Bestrating</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: #f5f5f5;
-        }
-
-        header {
-            background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
-            color: white;
-            padding: 3rem 2rem;
-            text-align: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-
-        header h1 {
-            font-size: 3rem;
-            margin-bottom: 0.5rem;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-
-        header p {
-            font-size: 1.2rem;
-            opacity: 0.9;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-
-        .intro {
-            background: white;
-            padding: 2rem;
-            border-radius: 15px;
-            margin-bottom: 3rem;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            text-align: center;
-        }
-
-        .intro h2 {
-            color: #ff6b35;
-            margin-bottom: 1rem;
-        }
-
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-bottom: 3rem;
-        }
-
-        .photo-card {
-            background: white;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            cursor: pointer;
-        }
-
-        .photo-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
-        }
-
-        .photo-placeholder {
-            width: 100%;
-            height: 250px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.2rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .photo-placeholder::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(
-                45deg,
-                transparent 30%,
-                rgba(255,255,255,0.1) 50%,
-                transparent 70%
-            );
-            animation: shimmer 3s infinite;
-        }
-
-        @keyframes shimmer {
-            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
-            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
-        }
-
-        .photo-card .content {
-            padding: 1.5rem;
-        }
-
-        .photo-card h3 {
-            color: #ff6b35;
-            margin-bottom: 0.5rem;
-            font-size: 1.4rem;
-        }
-
-        .photo-card p {
-            color: #666;
-            line-height: 1.6;
-        }
-
-        .services {
-            background: white;
-            padding: 3rem 2rem;
-            border-radius: 15px;
-            margin-bottom: 3rem;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-
-        .services h2 {
-            text-align: center;
-            color: #ff6b35;
-            margin-bottom: 2rem;
-            font-size: 2rem;
-        }
-
-        .service-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .service-item {
-            padding: 1.5rem;
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            border-radius: 10px;
-            transition: transform 0.3s ease;
-        }
-
-        .service-item:hover {
-            transform: scale(1.05);
-        }
-
-        .service-item h3 {
-            color: #ff6b35;
-            margin-bottom: 0.5rem;
-        }
-
-        .contact {
-            background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
-            color: white;
-            padding: 3rem 2rem;
-            border-radius: 15px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-
-        .contact h2 {
-            margin-bottom: 1rem;
-            font-size: 2rem;
-        }
-
-        .contact p {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .btn {
-            display: inline-block;
-            margin-top: 1rem;
-            padding: 1rem 2rem;
-            background: white;
-            color: #ff6b35;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: bold;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-        }
-
-        footer {
-            text-align: center;
-            padding: 2rem;
-            color: #666;
-            margin-top: 2rem;
-        }
-
-        @media (max-width: 768px) {
-            header h1 {
-                font-size: 2rem;
-            }
-
-            .gallery {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
-</head>
-<body>
-    <header>
-        <h1>🔨 Dilabestratingen</h1>
-        <p>Uw specialist in straatwerk en tuinbestrating</p>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ef710a" />
+    <meta name="description" content="Dila Bestratingen: opritten, tuinbestrating, grondwerk en bedrijfsterreinen in Gelderland. Bekijk ons werk en neem direct contact op." />
+    <title>Dila Bestratingen — Vakwerk in iedere steen</title>
+    <link rel="icon" href="assets/dila-logo.jpg" type="image/jpeg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body id="top">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="Dila Bestratingen home">
+          <img src="assets/dila-logo.jpg" alt="Dila Bestratingen" width="125" height="93" />
+          <span class="christmas-snowman" aria-hidden="true" hidden>
+            <svg viewBox="0 0 64 90" focusable="false">
+              <ellipse cx="32" cy="84" rx="25" ry="3" fill="#ebe4dc"/>
+              <path d="m15 55-11-9m45 9 11-9" fill="none" stroke="#8b6247" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="32" cy="62" r="22" fill="#f4f8fc" stroke="#c7d7e4" stroke-width="1.5"/>
+              <circle cx="32" cy="33" r="16" fill="#fff" stroke="#c7d7e4" stroke-width="1.5"/>
+              <path d="M18 23c3-20 15-23 28-12l5 12Z" fill="#d82920"/>
+              <rect x="15" y="20" width="34" height="7" rx="3.5" fill="#f4f8fc" stroke="#c7d7e4"/>
+              <circle cx="50" cy="14" r="5" fill="#fff" stroke="#c7d7e4"/>
+              <circle cx="27" cy="32" r="1.7" fill="#28231f"/>
+              <circle cx="38" cy="32" r="1.7" fill="#28231f"/>
+              <path d="m32 35 12 3-12 3Z" fill="#ef710a"/>
+              <path d="M27 42q5 4 10 0" fill="none" stroke="#28231f" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M18 45q14 7 28 0v8q-14 6-28-1Z" fill="#ef710a"/>
+              <path d="m40 51 5 18-8 2-4-19Z" fill="#d85c00"/>
+              <circle cx="30" cy="60" r="2" fill="#28231f"/>
+              <circle cx="30" cy="69" r="2" fill="#28231f"/>
+            </svg>
+          </span>
+        </a>
+        <nav aria-label="Hoofdmenu">
+          <a href="#diensten">Diensten</a>
+          <a href="#projecten">Ons werk</a>
+          <a href="#over-ons">Over Ons</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a class="button header-call" href="tel:+31653776122">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 3 5-3 3c1.5 2.5 2.5 3.5 5 5l3-3 5 3c0 4-2 5-4 5C9 21 3 15 3 7c0-2 1-4 5-4Z"/></svg>
+          06 53 77 61 22
+        </a>
+      </div>
     </header>
 
-    <div class="container">
-        <div class="intro">
-            <h2>Welkom bij Dilabestratingen</h2>
-            <p>Met jarenlange ervaring en vakmanschap leveren wij hoogwaardig stratenwerk voor particulieren en bedrijven. Van moderne opritten tot klassieke tuinpaden - elk project wordt met precisie en zorg uitgevoerd.</p>
+    <main class="page">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <p class="eyebrow"><span class="status-dot"></span> Uw stratenmaker in Gelderland</p>
+          <h1 id="hero-title">Goed gelegd.<br /><span>Mooi voor jaren.</span></h1>
+          <p class="hero-lead">Een nieuwe oprit, een fijn terras of strak straatwerk.<br class="desktop-break" /> Wij zorgen voor de basis én de afwerking.</p>
+          <div class="hero-actions">
+            <a class="button" href="mailto:info@dilabestratingen.nl?subject=Offerteaanvraag%20bestrating">Vraag een offerte aan <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#projecten">Bekijk ons werk</a>
+          </div>
+          <ul class="hero-benefits" aria-label="Onze aanpak">
+            <li>Persoonlijk advies</li>
+            <li>Particulier & zakelijk</li>
+            <li>Van grondwerk tot afwerking</li>
+          </ul>
         </div>
-
-        <h2 style="text-align: center; color: #ff6b35; margin-bottom: 2rem;">Voorbeeld van ons werk</h2>
-        <div class="gallery">
-            <div class="photo-card">
-                <div class="photo-placeholder">
-                    <img src="img/parkeerplaats.jpeg" alt="Project 1" style="width: 100%; height: 250px; object-fit: cover;">
-                </div>
-                <div class="content">
-                    <h3>Parkeerplaatsen</h3>
-                    <p>Duurzame en stijlvolle parkeerplaatsen aangelegd met hoogwaardige materialen.</p>
-                </div>
-            </div>
-
-            <div class="photo-card">
-                <div class="photo-placeholder">
-                    <img src="img/gemeentewerk.jpeg" alt="Project 2" style="width: 100%; height: 250px; object-fit: cover;">
-                </div>
-                <div class="content">
-                    <h3>Gemeentewerk</h3>
-                    <p>Sfeervolle bestrating die perfect aansluit bij openbare ruimte.</p>
-                </div>
-            </div>
-
-            <div class="photo-card">
-                <div class="photo-placeholder">
-                    <img src="img/terrassen.jpeg" alt="Project 3" style="width: 100%; height: 250px; object-fit: cover;">
-                </div>
-                <div class="content">
-                    <h3>Terrassen</h3>
-                    <p>Luxe terrassen waar u jarenlang van kunt genieten. Waterdoorlatend en onderhoudsarm.</p>
-                </div>
-            </div>
+        <div class="hero-image">
+          <img src="assets/dila-bus.jpg" alt="Een man naast een grijze bedrijfsbus" fetchpriority="high" />
         </div>
+      </section>
 
-        <div class="services">
-            <h2>Onze Diensten</h2>
-            <div class="service-grid">
-                <div class="service-item">
-                    <h3>🏠 Opritten</h3>
-                    <p>Aanleg en renovatie van opritten in diverse materialen</p>
-                </div>
-                <div class="service-item">
-                    <h3>🌳 Tuinbestrating</h3>
-                    <p>Paden, terrassen en plateaus voor uw tuin</p>
-                </div>
-                <div class="service-item">
-                    <h3>🏢 Bedrijfsterreinen</h3>
-                    <p>Professionele bestrating voor bedrijven</p>
-                </div>
-                <div class="service-item">
-                    <h3>🔧 Onderhoud</h3>
-                    <p>Reiniging, voegen en reparaties</p>
-                </div>
-                <div class="service-item">
-                    <h3>💎 Sierbestrating</h3>
-                    <p>Decoratieve patronen en ontwerpen</p>
-                </div>
-                <div class="service-item">
-                    <h3>🚜 Grondwerk</h3>
-                    <p>Volledige voorbereiding en afwerking</p>
-                </div>
+      <div class="overview">
+        <section class="services panel" id="diensten" aria-labelledby="services-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">Van klein tot groot</p><h2 id="services-title">Wat kunnen we voor u doen?</h2></div>
+          </div>
+          <div class="service-grid">
+            <a class="service" href="mailto:info@dilabestratingen.nl?subject=Offerte%20oprit">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m5 10 2-5h10l2 5M4 10h16v8H4zM7 18v2m10-2v2M7 14h2m6 0h2"/></svg>
+              </span>
+              <span><h3>Opritten</h3><p>Aanleg & renovatie</p></span><span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="service" href="mailto:info@dilabestratingen.nl?subject=Offerte%20tuinbestrating">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M20 4C9 3 3 8 5 14c2 6 13 7 15-10ZM4 21 15 10"/></svg>
+              </span>
+              <span><h3>Tuinbestrating</h3><p>Terrassen & tuinpaden</p></span><span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="service" href="mailto:info@dilabestratingen.nl?subject=Offerte%20bedrijfsterrein">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 21V4h10v17M14 10h6v11M2 21h20M7 8h4m-4 4h4m-4 4h4m6-2h1m-1 3h1"/></svg>
+              </span>
+              <span><h3>Bedrijfsterreinen</h3><p>Parkeren & openbare ruimte</p></span><span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="service" href="mailto:info@dilabestratingen.nl?subject=Offerte%20onderhoud">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M14 4a6 6 0 0 0-7 8l-4 4a3 3 0 0 0 5 5l4-4a6 6 0 0 0 8-7l-4 4-4-4Z"/></svg>
+              </span>
+              <span><h3>Onderhoud</h3><p>Reiniging & reparatie</p></span><span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="service" href="mailto:info@dilabestratingen.nl?subject=Offerte%20sierbestrating">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v6m6 0v6m-6 0v6"/></svg>
+              </span>
+              <span><h3>Sierbestrating</h3><p>Patronen & afwerking</p></span><span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="service" href="mailto:info@dilabestratingen.nl?subject=Offerte%20grondwerk">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 3h8v2a4 4 0 0 1-8 0ZM12 9v6M7 15h10v3c0 2-5 4-5 4s-5-2-5-4Z"/></svg>
+              </span>
+              <span><h3>Grondwerk</h3><p>Een sterke ondergrond</p></span><span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <p class="panel-note">Klik op een dienst om uw aanvraag per e-mail te starten.</p>
+        </section>
+
+        <section class="projects panel" id="projecten" aria-labelledby="projects-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">Een kijkje op de werkvloer</p><h2 id="projects-title">Ons werk in beeld</h2></div>
+            <span class="label">6 projecten</span>
+          </div>
+          <div class="project-slider" role="region" aria-roledescription="carrousel" aria-label="Projectfoto's">
+          <div class="project-grid" id="project-gallery">
+            <button class="project" type="button" data-image="assets/klinkerpad.jpeg" data-caption="Tuinpaden" aria-label="Vergroot foto van tuinpaden">
+              <img src="assets/klinkerpad.jpeg" alt="Gebogen pad van grijze klinkers met strakke opsluitranden" loading="lazy" />
+              <span class="project-caption">Tuinpaden <span aria-hidden="true">↗</span></span>
+            </button>
+            <button class="project" type="button" data-image="assets/natuurstenen.jpeg" data-caption="Natuurstenen" aria-label="Vergroot foto van natuurstenen">
+              <img src="assets/natuurstenen.jpeg" alt="Grote natuurstenen geplaatst binnen een gebogen bestratingsrand" loading="lazy" />
+              <span class="project-caption">Natuurstenen <span aria-hidden="true">↗</span></span>
+            </button>
+            <button class="project" type="button" data-image="assets/terrassen.jpeg" data-caption="Terrassen" aria-label="Vergroot foto van terrassen">
+              <img src="assets/terrassen.jpeg" alt="Terras en tuinbestrating in aanleg" loading="lazy" />
+              <span class="project-caption">Terrassen <span aria-hidden="true">↗</span></span>
+            </button>
+            <button class="project" type="button" data-image="assets/grondwerk-zonder-mensen.jpeg" data-caption="Grondwerk" aria-label="Vergroot foto van grondwerk">
+              <img src="assets/grondwerk-zonder-mensen.jpeg" alt="Voorbereide ondergrond met natuurstenen, een gebogen bestratingsrand en een kraan" loading="lazy" />
+              <span class="project-caption">Grondwerk <span aria-hidden="true">↗</span></span>
+            </button>
+            <button class="project" type="button" data-image="assets/entree-bestrating.jpeg" data-caption="Entree" aria-label="Vergroot foto van entreebestrating">
+              <img src="assets/entree-bestrating.jpeg" alt="Bestrate entree met klinkers in de zon" loading="lazy" />
+              <span class="project-caption">Entree <span aria-hidden="true">↗</span></span>
+            </button>
+            <button class="project" type="button" data-image="assets/parkeerplaats.jpeg" data-caption="Parkeerplaatsen" aria-label="Vergroot foto van parkeerplaatsen">
+              <img src="assets/parkeerplaats.jpeg" alt="Aanleg van parkeerplaatsen met bestrating en groen" loading="lazy" />
+              <span class="project-caption">Parkeerplaatsen <span aria-hidden="true">↗</span></span>
+            </button>
+          </div>
+          </div>
+          <div class="gallery-footer">
+            <p class="panel-note">Klik op een foto om te vergroten.</p>
+            <div class="gallery-controls" hidden>
+              <button type="button" class="gallery-pause" aria-controls="project-gallery" aria-label="Automatisch wisselen pauzeren">Pauze</button>
+              <button type="button" class="gallery-previous" aria-controls="project-gallery" aria-label="Vorige drie foto's">←</button>
+              <span class="gallery-page" aria-label="Fotogroep 1 van 2">1 / 2</span>
+              <button type="button" class="gallery-next" aria-controls="project-gallery" aria-label="Volgende drie foto's">→</button>
             </div>
-        </div>
+          </div>
+        </section>
+      </div>
 
-        <div class="contact">
-            <h2>Neem Contact Op</h2>
-            <p>📞 Telefoon: 06 - 53 77 61 22</p>
-            <p>✉️ Email: info@dilabestratingen.nl</p>
-            <p>📍 Werkgebied: Gelderland</p>
-            <a href="mailto:info@dilabestratingen.nl" class="btn">Direct e-mailen</a>
+      <section class="bottom-row" aria-label="Over ons en contact">
+        <div class="about" id="over-ons">
+          <p class="eyebrow">Over Ons</p>
+          <h2>Vakmanschap, zonder omwegen.</h2>
+          <p>Met jarenlange ervaring verzorgen wij straatwerk voor particulieren en bedrijven in Gelderland. Persoonlijk contact, aandacht voor detail en zorg voor iedere steen.</p>
         </div>
-    </div>
+        <div class="contact" id="contact">
+          <div><p class="eyebrow">Samen aan de slag</p><h2>Een plan voor uw buitenruimte?</h2><p>Bel ons voor advies of vertel ons uw wensen per e-mail.</p></div>
+          <div class="contact-actions">
+            <a class="button" href="tel:+31653776122">Bel 06 53 77 61 22 <span aria-hidden="true">↗</span></a>
+            <a class="email-link" href="mailto:info@dilabestratingen.nl">info@dilabestratingen.nl <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer><p>© <span id="year"></span> Dila Bestratingen</p><span>Strak straatwerk. Persoonlijk geregeld.</span><a href="#top">Naar boven ↑</a></footer>
 
-    <footer>
-        <p>&copy; 2026 Dilabestratingen. Alle rechten voorbehouden.</p>
-        <p>Vakmanschap • Kwaliteit • Betrouwbaarheid</p>
-    </footer>
-</body>
+    <dialog class="photo-dialog" aria-labelledby="photo-title">
+      <div class="dialog-heading"><h2 id="photo-title"></h2><button class="close-dialog" type="button" aria-label="Foto sluiten">×</button></div>
+      <img class="dialog-image" src="assets/klinkerpad.jpeg" alt="" />
+    </dialog>
+    <div class="snowfall" id="christmas-snow" aria-hidden="true" hidden></div>
+    <button class="snow-toggle" type="button" aria-controls="christmas-snow" aria-pressed="true" hidden><span aria-hidden="true">❄</span> <span class="snow-toggle-label">Sneeuw uit</span></button>
+    <script src="script.js"></script>
+  </body>
 </html>
